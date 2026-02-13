@@ -18,7 +18,7 @@ filename = File.basename(image_path)
 uploaded_name = ComfyUI.upload_image(image_data, filename: filename)
 
 warn "Vectorizing: #{uploaded_name}..."
-result = ComfyuiWorkflows.run(:image_to_svg, image: uploaded_name)
+result = ComfyUI::Workflows.run(:image_to_svg, image: uploaded_name)
 
 output_dir = ENV.fetch("OUTPUT_DIR", File.join(Dir.pwd, "tmp/comfyui_output"))
 FileUtils.mkdir_p(output_dir)

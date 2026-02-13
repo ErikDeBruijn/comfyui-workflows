@@ -1,4 +1,4 @@
-ComfyuiWorkflows.register(:image_to_svg) do |w|
+ComfyUI::Workflows.register(:image_to_svg) do |w|
   w.desc "Vectorize a raster image to SVG using VTracer"
   w.template File.expand_path("image_to_svg.json", __dir__)
   w.output_type "image/svg+xml"

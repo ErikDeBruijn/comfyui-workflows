@@ -1,4 +1,4 @@
-ComfyuiWorkflows.register(:text_to_image) do |w|
+ComfyUI::Workflows.register(:text_to_image) do |w|
   w.desc "Generate an image from a text prompt using Flux.1-dev"
   w.template File.expand_path("text_to_image.json", __dir__)
   w.output_type "image/png"

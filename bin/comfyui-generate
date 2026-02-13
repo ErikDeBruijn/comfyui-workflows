@@ -14,7 +14,7 @@ steps = ENV.fetch("STEPS", 20).to_i
 
 warn "Generating image: #{prompt} (#{width}x#{height}, #{steps} steps)..."
 
-result = ComfyuiWorkflows.run(:text_to_image, prompt: prompt, width: width, height: height, steps: steps)
+result = ComfyUI::Workflows.run(:text_to_image, prompt: prompt, width: width, height: height, steps: steps)
 
 output_dir = ENV.fetch("OUTPUT_DIR", File.join(Dir.pwd, "tmp/comfyui_output"))
 FileUtils.mkdir_p(output_dir)
