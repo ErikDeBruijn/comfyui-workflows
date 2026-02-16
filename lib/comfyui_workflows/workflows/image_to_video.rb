@@ -1,0 +1,25 @@
+ComfyUI::Workflows.register(:image_to_video) do |w|
+  w.desc "Generate a short video from an image using Wan 2.1"
+  w.template File.expand_path("image_to_video.json", __dir__)
+  w.output_type "video/mp4"
+
+  w.params do |p|
+    {
+      image: p.fetch(:image),
+      prompt: p.fetch(:prompt),
+      width: p.fetch(:width, 832),
+      height: p.fetch(:height, 480),
+      length: p.fetch(:length, 81),
+      steps: p.fetch(:steps, 20),
+      seed: p.fetch(:seed, rand(0..2**32))
+    }
+  end
+
+  w.output_finder do |outputs|
+    outputs.each_value do |node_output|
+      images = node_output["images"]
+      next unless images.is_a?(Array) && images.any?
+      break images.first
+    end
+  end
+end

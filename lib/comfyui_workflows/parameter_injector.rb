@@ -24,6 +24,8 @@ module ComfyUI
             when "seed"
               node["inputs"]["seed"] = value if node["inputs"].key?("seed")
               node["inputs"]["noise_seed"] = value if node["inputs"].key?("noise_seed")
+            when "length"
+              node["inputs"]["length"] = value if node["inputs"].key?("length")
             when "image"
               node["inputs"]["image"] = value if node["class_type"]&.include?("LoadImage")
             end
