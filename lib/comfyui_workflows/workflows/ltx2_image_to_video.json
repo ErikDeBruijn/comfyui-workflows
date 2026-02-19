@@ -1,0 +1,115 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "ltx-2-19b-dev-fp8.safetensors",
+      "weight_dtype": "default"
+    },
+    "_meta": { "title": "Load LTX-2 Model" }
+  },
+  "2": {
+    "class_type": "LTXAVTextEncoderLoader",
+    "inputs": {
+      "text_encoder": "gemma_3_12B_it_fp8_scaled.safetensors",
+      "ckpt_name": "ltx-2-19b-embeddings_connector_dev_bf16.safetensors"
+    },
+    "_meta": { "title": "Load Text Encoder" }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "LTX2_video_vae_bf16.safetensors"
+    },
+    "_meta": { "title": "Load VAE" }
+  },
+  "5": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "input.png"
+    },
+    "_meta": { "title": "Load Image" }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "",
+      "clip": ["2", 0]
+    },
+    "_meta": { "title": "Positive Prompt" }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "worst quality, blurry, distorted, deformed, disfigured, bad anatomy, watermark",
+      "clip": ["2", 0]
+    },
+    "_meta": { "title": "Negative" }
+  },
+  "9": {
+    "class_type": "LTXVImgToVideo",
+    "inputs": {
+      "positive": ["6", 0],
+      "negative": ["7", 0],
+      "vae": ["3", 0],
+      "image": ["5", 0],
+      "width": 832,
+      "height": 480,
+      "length": 81,
+      "batch_size": 1
+    },
+    "_meta": { "title": "LTX-2 Image To Video" }
+  },
+  "10": {
+    "class_type": "LTXVScheduler",
+    "inputs": {
+      "steps": 30,
+      "max_shift": 1.0,
+      "base_shift": 0.5,
+      "stretch": true,
+      "terminal": 0.1,
+      "latent_image": ["9", 2]
+    },
+    "_meta": { "title": "LTX-2 Scheduler" }
+  },
+  "11": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "model": ["1", 0],
+      "positive": ["9", 0],
+      "negative": ["9", 1],
+      "latent_image": ["9", 2],
+      "sigmas": ["10", 0],
+      "noise_seed": 42,
+      "sampler": ["20", 0]
+    },
+    "_meta": { "title": "Sampler" }
+  },
+  "20": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "_meta": { "title": "Sampler Select" }
+  },
+  "12": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": ["11", 0],
+      "vae": ["3", 0]
+    },
+    "_meta": { "title": "VAE Decode" }
+  },
+  "16": {
+    "class_type": "VHS_VideoCombine",
+    "inputs": {
+      "images": ["12", 0],
+      "frame_rate": 24.0,
+      "loop_count": 0,
+      "filename_prefix": "video/comfyui_video",
+      "format": "video/h264-mp4",
+      "pingpong": false,
+      "save_output": true
+    },
+    "_meta": { "title": "Video Combine" }
+  }
+}
