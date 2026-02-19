@@ -11,11 +11,11 @@ module ComfyUI
         @workflows[name.to_sym] = workflow
       end
 
-      def run(name, **params)
+      def run(name, **params, &block)
         workflow = @workflows.fetch(name.to_sym) do
           raise ComfyUI::Error, "Unknown workflow: #{name}. Available: #{@workflows.keys.join(', ')}"
         end
-        workflow.run(**params)
+        workflow.run(**params, &block)
       end
 
       def workflows

@@ -109,21 +109,53 @@
     "_meta": { "title": "VAE Decode" }
   },
   "13": {
-    "class_type": "CreateVideo",
+    "class_type": "MMAudioModelLoader",
     "inputs": {
-      "images": ["12", 0],
-      "fps": 16.0
+      "mmaudio_model": "mmaudio_large_44k_v2_fp16.safetensors",
+      "base_precision": "fp16"
     },
-    "_meta": { "title": "Create Video" }
+    "_meta": { "title": "MMAudio Model Loader" }
   },
   "14": {
-    "class_type": "SaveVideo",
+    "class_type": "MMAudioFeatureUtilsLoader",
     "inputs": {
-      "video": ["13", 0],
-      "filename_prefix": "video/comfyui_video",
-      "format": "auto",
-      "codec": "auto"
+      "vae_model": "mmaudio_vae_44k_fp16.safetensors",
+      "synchformer_model": "mmaudio_synchformer_fp16.safetensors",
+      "clip_model": "apple_DFN5B-CLIP-ViT-H-14-384_fp16.safetensors",
+      "mode": "44k",
+      "precision": "fp16"
     },
-    "_meta": { "title": "Save Video" }
+    "_meta": { "title": "MMAudio Feature Utils Loader" }
+  },
+  "15": {
+    "class_type": "MMAudioSampler",
+    "inputs": {
+      "mmaudio_model": ["13", 0],
+      "feature_utils": ["14", 0],
+      "images": ["12", 0],
+      "duration": 8.0,
+      "steps": 25,
+      "cfg": 4.5,
+      "seed": 42,
+      "prompt": "",
+      "negative_prompt": "",
+      "mask_away_clip": false,
+      "force_offload": true
+    },
+    "_meta": { "title": "MMAudio Sampler" }
+  },
+  "16": {
+    "class_type": "VHS_VideoCombine",
+    "inputs": {
+      "images": ["12", 0],
+      "audio": ["15", 0],
+      "frame_rate": 16.0,
+      "loop_count": 0,
+      "filename_prefix": "video/comfyui_video",
+      "format": "video/h264-mp4",
+      "pingpong": false,
+      "save_output": true
+    },
+    "_meta": { "title": "Video Combine" }
   }
 }

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module ComfyUI
   module Workflows
     class Workflow
@@ -31,24 +33,24 @@ module ComfyUI
         @finder = block
       end
 
-      def run(**params)
+      def run(**params, &block)
         workflow = load_template
         inject_params = @param_builder ? @param_builder.call(params) : params
         workflow = ParameterInjector.inject(workflow, inject_params)
 
         prompt_id = ComfyUI.queue_prompt(workflow)
-        outputs = ComfyUI.wait_for_completion(prompt_id)
+        outputs = ComfyUI.wait_for_completion(prompt_id, &block)
 
         output = @finder ? @finder.call(outputs) : default_find_output(outputs)
         raise ComfyUI::Error, "No output found for workflow #{@name}" unless output
 
         data = ComfyUI.download_output(
-          output["filename"],
-          subfolder: output["subfolder"] || "",
-          type: output["type"] || "output"
+          output['filename'],
+          subfolder: output['subfolder'] || '',
+          type: output['type'] || 'output'
         )
 
-        { filename: output["filename"], data: data, content_type: @content_type || "application/octet-stream" }
+        { filename: output['filename'], data: data, content_type: @content_type || 'application/octet-stream' }
       end
 
       private
@@ -65,7 +67,7 @@ module ComfyUI
 
       def default_find_output(outputs)
         outputs.each_value do |node_output|
-          %w[images files].each do |key|
+          %w[gifs images files].each do |key|
             files = node_output[key]
             return files.first if files.is_a?(Array) && files.any?
           end

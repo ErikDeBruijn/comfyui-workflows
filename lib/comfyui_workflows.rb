@@ -15,8 +15,8 @@ module ComfyUI
         registry.register(name, &block)
       end
 
-      def run(name, **params)
-        registry.run(name, **params)
+      def run(name, **params, &block)
+        registry.run(name, **params, &block)
       end
 
       def workflows
